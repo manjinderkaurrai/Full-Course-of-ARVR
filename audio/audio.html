@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>A-Frame Sound Example</title>
+
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 999;
+            padding: 12px 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="playBtn">Play Sound</button>
+
+    <a-scene>
+
+        <a-assets timeout="10000">
+            <audio id="music" src="School_bell.mp3" preload="auto"></audio>
+        </a-assets>
+
+        <a-camera position="0 1.6 0"></a-camera>
+
+        <a-box position="0 1 -3" color="red"></a-box>
+
+        <a-entity id="speaker" sound="src:#music; positional:false; autoplay:false; volume:1">
+        </a-entity>
+
+    </a-scene>
+
+    <script>
+
+        const scene = document.querySelector("a-scene");
+        const speaker = document.querySelector("#speaker");
+
+        speaker.addEventListener("sound-loaded", () => {
+            console.log("Sound Loaded!");
+        });
+
+        document.getElementById("playBtn").addEventListener("click", async () => {
+
+            // Resume AudioContext
+            if (
+                scene.audioListener &&
+                scene.audioListener.context.state === "suspended"
+            ) {
+                await scene.audioListener.context.resume();
+            }
+
+            const sound = speaker.components.sound;
+
+            if (sound) {
+                sound.stopSound();
+                sound.playSound();
+                console.log("Playing...");
+            } else {
+                console.log("Sound component missing.");
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

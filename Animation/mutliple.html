@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+
+<body>
+<!-- Animation 1: Rotation
+     Animation 2: Movement
+     Animation 3: Scale -->
+<a-scene>
+
+    <a-box
+        position="0 1 -4"
+        color="red"
+
+        animation="
+            property: rotation;
+            to: 0 360 0;
+            dur: 3000;
+            loop: true;
+        "
+
+        animation__move="
+            property: position;
+            from: 0 1 -4;
+            to: 2 1 -4;
+            dur: 3000;
+            loop: true;
+            dir: alternate;
+        "
+
+        animation__scale="
+            property: scale;
+            from: 1 1 1;
+            to: 2 2 2;
+            dur: 3000;
+            loop: true;
+            dir: alternate;
+        ">
+    </a-box>
+
+</a-scene>
+
+</body>
+</html>

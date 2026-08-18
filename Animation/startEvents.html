@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+
+<body>
+
+<a-scene>
+
+    <a-box
+        position="0 1 -4"
+        color="orange"
+        animation="
+            property: rotation;
+            to: 0 360 0;
+            dur: 3000;
+            loop: true;
+            startEvents: click;
+        ">
+    </a-box>
+
+    <a-camera position="0 1.6 0">
+        <a-cursor></a-cursor>
+    </a-camera>
+
+</a-scene>
+
+</body>
+</html>
+  <!--
+startEvents: mouseenter;
+startEvents:mouseleave;
+startEvents:mousedown;
+startEvents:mouseup;  
+-->

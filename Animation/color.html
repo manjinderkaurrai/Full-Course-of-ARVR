@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+
+<body>
+
+<a-scene>
+
+    <a-box
+        position="0 1 -4"
+        color="red"
+        animation="
+            property: components.material.material.color;
+            from: red;
+            to: blue;
+            type: color;
+            dur: 2000;
+            loop: false;
+            dir: alternate;
+        ">
+    </a-box>
+
+</a-scene>
+
+</body>
+</html>
+```

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hiro Marker AR</title>
+
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body style="margin: 0; overflow: hidden;">
+
+    <a-scene embedded arjs="trackingMethod: best;">
+    <a-marker preset="hiro">
+    <a-sphere src="earth.png" position="0 1 0"
+      animation="
+        property: rotation;
+        to: 0 360 0;
+        dur: 3000;
+        loop: true;
+    ">
+    > </a-sphere>
+</a-marker>
+<a-entity camera></a-entity>
+</a-scene>
+
+
+</body>
+</html>
