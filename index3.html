@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sphere Page</title>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+<body>
+
+<a-scene>
+
+    <a-sky color="lightgreen"></a-sky>
+
+    <a-sphere
+        position="0 1 -4"
+        radius="1"
+        color="blue">
+    </a-sphere>
+
+    <a-text
+        value="You clicked the box!"
+        position="0 3 -4"
+        align="center"
+        color="black">
+    </a-text>
+
+    <a-camera position="0 1.6 0">
+        <a-cursor></a-cursor>
+    </a-camera>
+
+</a-scene>
+
+</body>
+</html>

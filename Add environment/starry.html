@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+    <!-- for enviroment -->
+    <script src="https://unpkg.com/aframe-environment-component/dist/aframe-environment-component.min.js"></script>
+    <!-- for model  -->
+    <script src="https://unpkg.com/aframe-event-set-component@5.0.0/dist/aframe-event-set-component.min.js"></script>
+</head>
+<body>
+
+<a-scene>
+<a-assets>
+        <a-asset-item id="night_view" src="city_at_night.glb"></a-asset-item>
+        <a-asset-item id="robot" src="titan_cameraman.glb"></a-asset-item>
+     </a-assets>
+     <a-entity
+        gltf-model="#night_view"
+        position="0 0 -5"
+        scale="1 1 1"
+        modify-materials>
+    </a-entity>
+    <a-entity
+        gltf-model="#robot"
+        position="-30 0 0"
+        scale="1 1 1"
+        modify-materials>
+    </a-entity>
+    <!-- Forest Environment -->
+    <!-- <a-entity environment="preset: starry"></a-entity> -->
+
+</a-scene>
+
+</body>
+</html>
+s
